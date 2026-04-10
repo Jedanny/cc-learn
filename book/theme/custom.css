@@ -1,0 +1,123 @@
+:root {
+    --content-max-width: 54rem;
+    --reading-body-font:
+        "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --reading-ui-font:
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --reading-accent: #245c4a;
+    --reading-accent-soft: rgba(36, 92, 74, 0.08);
+    --reading-border: rgba(36, 92, 74, 0.22);
+    --reading-note: #8a5a00;
+    --reading-note-soft: rgba(138, 90, 0, 0.09);
+    --reading-note-border: rgba(138, 90, 0, 0.22);
+    --reading-exercise: #4f3d97;
+    --reading-exercise-soft: rgba(79, 61, 151, 0.08);
+    --reading-exercise-border: rgba(79, 61, 151, 0.22);
+}
+
+html,
+body {
+    font-family: var(--reading-ui-font);
+}
+
+.content main {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    font-family: var(--reading-body-font);
+    font-size: 17px;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+}
+
+.content main h1,
+.content main h2,
+.content main h3,
+.content main h4 {
+    font-family: var(--reading-ui-font);
+    line-height: 1.35;
+}
+
+.content main p,
+.content main li {
+    text-wrap: pretty;
+}
+
+.content main ul,
+.content main ol {
+    padding-left: 1.5rem;
+}
+
+.content main pre {
+    border-radius: 12px;
+}
+
+.content main .chapter-summary,
+.content main .case-study,
+.content main .exercise {
+    margin: 1.75rem 0;
+    padding: 1rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: 14px;
+}
+
+.content main .chapter-summary {
+    background: var(--reading-accent-soft);
+    border-color: var(--reading-border);
+}
+
+.content main .case-study {
+    background: var(--reading-note-soft);
+    border-color: var(--reading-note-border);
+}
+
+.content main .exercise {
+    background: var(--reading-exercise-soft);
+    border-color: var(--reading-exercise-border);
+}
+
+.content main .chapter-summary p,
+.content main .case-study p,
+.content main .exercise p {
+    margin: 0;
+}
+
+.content main .chapter-summary p + p,
+.content main .case-study p + p,
+.content main .exercise p + p {
+    margin-top: 0.65rem;
+}
+
+.content main .chapter-summary strong,
+.content main .case-study strong,
+.content main .exercise strong {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    font-family: var(--reading-ui-font);
+}
+
+.content main .giscus-container {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--reading-border);
+}
+
+.content main .giscus-container h2 {
+    margin-bottom: 0.5rem;
+}
+
+.content main .giscus-note {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--fg);
+    opacity: 0.8;
+    font-size: 0.95rem;
+}
+
+.content main .giscus-status {
+    margin: 0.5rem 0 0;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    background: var(--reading-accent-soft);
+    border: 1px solid var(--reading-border);
+    font-family: var(--reading-ui-font);
+}

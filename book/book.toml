@@ -1,0 +1,19 @@
+[book]
+title = "Claude Code 源码学习"
+authors = ["Jedanny"]
+language = "zh-CN"
+src = "src"
+
+[preprocessor]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+[output]
+
+[output.pdf]
+optional = false
+
+[output.html]
+additional-css = ["theme/custom.css"]
+additional-js = ["mermaid.min.js", "mermaid-init.js", "giscus.js"]
