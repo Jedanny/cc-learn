@@ -1,32 +1,195 @@
 :root {
-    --content-max-width: 54rem;
-    --reading-body-font:
-        "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --content-max-width: 52rem;
     --reading-ui-font:
-        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    --reading-accent: #245c4a;
-    --reading-accent-soft: rgba(36, 92, 74, 0.08);
-    --reading-border: rgba(36, 92, 74, 0.22);
-    --reading-note: #8a5a00;
-    --reading-note-soft: rgba(138, 90, 0, 0.09);
-    --reading-note-border: rgba(138, 90, 0, 0.22);
-    --reading-exercise: #4f3d97;
-    --reading-exercise-soft: rgba(79, 61, 151, 0.08);
-    --reading-exercise-border: rgba(79, 61, 151, 0.22);
+        "SF Pro Text", "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    --reading-body-font:
+        "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    --apple-bg: #f5f5f7;
+    --apple-bg-top: rgba(255, 255, 255, 0.92);
+    --apple-surface: #ffffff;
+    --apple-surface-soft: #fbfbfd;
+    --apple-text: #1d1d1f;
+    --apple-text-soft: rgba(29, 29, 31, 0.72);
+    --apple-border: rgba(29, 29, 31, 0.08);
+    --apple-border-strong: rgba(29, 29, 31, 0.12);
+    --apple-blue: #0071e3;
+    --apple-blue-soft: rgba(0, 113, 227, 0.08);
+    --apple-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --apple-nav-bg: rgba(255, 255, 255, 0.72);
+    --apple-sidebar-bg: rgba(255, 255, 255, 0.72);
+    --apple-blockquote-bg: rgba(0, 113, 227, 0.08);
+    --apple-table-head: rgba(29, 29, 31, 0.03);
+    --apple-card-gradient-start: rgba(255, 255, 255, 0.96);
+    --apple-card-gradient-end: rgba(248, 248, 250, 0.96);
 }
 
-html,
+html.light,
+html.rust {
+    --apple-bg: #f5f5f7;
+    --apple-bg-top: rgba(255, 255, 255, 0.92);
+    --apple-surface: #ffffff;
+    --apple-surface-soft: #fbfbfd;
+    --apple-text: #1d1d1f;
+    --apple-text-soft: rgba(29, 29, 31, 0.72);
+    --apple-border: rgba(29, 29, 31, 0.08);
+    --apple-border-strong: rgba(29, 29, 31, 0.12);
+    --apple-blue: #0071e3;
+    --apple-blue-soft: rgba(0, 113, 227, 0.08);
+    --apple-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --apple-nav-bg: rgba(255, 255, 255, 0.72);
+    --apple-sidebar-bg: rgba(255, 255, 255, 0.72);
+    --apple-blockquote-bg: rgba(0, 113, 227, 0.08);
+    --apple-table-head: rgba(29, 29, 31, 0.03);
+    --apple-card-gradient-start: rgba(255, 255, 255, 0.96);
+    --apple-card-gradient-end: rgba(248, 248, 250, 0.96);
+}
+
+html.coal,
+html.navy,
+html.ayu {
+    --apple-bg: #0b0b0c;
+    --apple-bg-top: rgba(28, 28, 30, 0.88);
+    --apple-surface: #161617;
+    --apple-surface-soft: #1d1d1f;
+    --apple-text: #f5f5f7;
+    --apple-text-soft: rgba(245, 245, 247, 0.72);
+    --apple-border: rgba(255, 255, 255, 0.08);
+    --apple-border-strong: rgba(255, 255, 255, 0.14);
+    --apple-blue: #2997ff;
+    --apple-blue-soft: rgba(41, 151, 255, 0.12);
+    --apple-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    --apple-nav-bg: rgba(22, 22, 23, 0.72);
+    --apple-sidebar-bg: rgba(18, 18, 20, 0.76);
+    --apple-blockquote-bg: rgba(41, 151, 255, 0.12);
+    --apple-table-head: rgba(255, 255, 255, 0.04);
+    --apple-card-gradient-start: rgba(32, 32, 34, 0.98);
+    --apple-card-gradient-end: rgba(22, 22, 23, 0.98);
+}
+
+html {
+    background: var(--apple-bg);
+}
+
 body {
     font-family: var(--reading-ui-font);
+    background:
+        radial-gradient(circle at top, var(--apple-bg-top), var(--apple-bg) 28rem),
+        var(--apple-bg);
+    color: var(--apple-text);
+}
+
+html.light body,
+html.rust body,
+html.navy body,
+html.coal body,
+html.ayu body {
+    background:
+        radial-gradient(circle at top, var(--apple-bg-top), var(--apple-bg) 28rem),
+        var(--apple-bg);
+    color: var(--apple-text);
+}
+
+a {
+    color: var(--apple-blue);
+}
+
+a:hover {
+    color: #0066cc;
+}
+
+.sidebar,
+.sidebar-resizing,
+#sidebar {
+    background: var(--apple-sidebar-bg);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-right: 1px solid var(--apple-border);
+}
+
+.sidebar a,
+.sidebar .chapter-item,
+.sidebar-scrollbox,
+.sidebar-resize-handle {
+    color: var(--apple-text);
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    color: var(--apple-blue);
+}
+
+#menu-bar,
+.menu-bar,
+.menu-title,
+.right-buttons {
+    background: var(--apple-nav-bg);
+    backdrop-filter: saturate(180%) blur(24px);
+    border-bottom: 1px solid var(--apple-border);
+    color: var(--apple-text);
+}
+
+#menu-bar .icon-button,
+.menu-bar .icon-button,
+.theme-popup,
+#searchbar,
+.searchresults-header,
+.searchresults-outer,
+.searchresults-inner {
+    background-color: var(--apple-surface);
+    color: var(--apple-text);
+    border-color: var(--apple-border);
+}
+
+#menu-bar .icon-button,
+.menu-bar .icon-button,
+#theme-toggle,
+#search-toggle {
+    border-radius: 999px;
+}
+
+.content {
+    padding-top: 1.5rem;
 }
 
 .content main {
     max-width: var(--content-max-width);
-    margin: 0 auto;
+    margin: 0 auto 4rem;
+    padding: 2.4rem 2.5rem 3rem;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 4.5rem),
+        linear-gradient(180deg, var(--apple-surface), var(--apple-surface));
+    border: 1px solid var(--apple-border);
+    border-radius: 28px;
+    box-shadow: var(--apple-shadow);
     font-family: var(--reading-body-font);
     font-size: 17px;
-    line-height: 1.9;
-    letter-spacing: 0.01em;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    color: var(--apple-text);
+    position: relative;
+    overflow: hidden;
+}
+
+.content main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.content main::after {
+    content: "";
+    position: absolute;
+    top: -7rem;
+    right: -8rem;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+    pointer-events: none;
 }
 
 .content main h1,
@@ -34,90 +197,392 @@ body {
 .content main h3,
 .content main h4 {
     font-family: var(--reading-ui-font);
-    line-height: 1.35;
+    color: var(--apple-text);
+}
+
+.content main h1 {
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.25rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+}
+
+.content main h2 {
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    padding-top: 0.4rem;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 650;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+}
+
+.content main h3 {
+    margin-top: 1.9rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--apple-text-soft);
+}
+
+.content main p,
+.content main li,
+.content main blockquote {
+    text-wrap: pretty;
 }
 
 .content main p,
 .content main li {
-    text-wrap: pretty;
+    color: var(--apple-text);
 }
 
 .content main ul,
 .content main ol {
-    padding-left: 1.5rem;
+    padding-left: 1.4rem;
+}
+
+.content main blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.15rem;
+    border-left: 3px solid var(--apple-blue);
+    background: var(--apple-blockquote-bg);
+    border-radius: 0 16px 16px 0;
+    color: var(--apple-text);
+}
+
+.content main code {
+    font-size: 0.92em;
+    border-radius: 8px;
 }
 
 .content main pre {
-    border-radius: 12px;
+    border-radius: 18px;
+    border: 1px solid var(--apple-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-.content main .chapter-summary,
-.content main .case-study,
-.content main .exercise {
-    margin: 1.75rem 0;
-    padding: 1rem 1.15rem;
-    border: 1px solid transparent;
-    border-radius: 14px;
+.content main table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--apple-border);
+    border-radius: 18px;
+    background: var(--apple-surface-soft);
 }
 
-.content main .chapter-summary {
-    background: var(--reading-accent-soft);
-    border-color: var(--reading-border);
+.content main th,
+.content main td {
+    border-color: var(--apple-border);
 }
 
-.content main .case-study {
-    background: var(--reading-note-soft);
-    border-color: var(--reading-note-border);
+.content main th {
+    background: var(--apple-table-head);
+    font-weight: 600;
 }
 
-.content main .exercise {
-    background: var(--reading-exercise-soft);
-    border-color: var(--reading-exercise-border);
+.content main h2 + p,
+.content main h2 + ul,
+.content main h2 + ol {
+    margin-top: 0.6rem;
 }
 
-.content main .chapter-summary p,
-.content main .case-study p,
-.content main .exercise p {
+.content main h2#章节导览,
+.content main h2#延展与巩固 {
+    margin-top: 2.2rem;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(180deg, var(--apple-card-gradient-start), var(--apple-card-gradient-end));
+    border: 1px solid var(--apple-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.content main .hero-panel,
+.content main .overview-panel,
+.content main .apple-panel {
+    margin: 1.8rem 0;
+    padding: 1.3rem 1.4rem;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.25)),
+        var(--apple-surface-soft);
+    border: 1px solid var(--apple-border);
+    border-radius: 24px;
+    box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.content main .hero-panel p:first-child,
+.content main .overview-panel p:first-child,
+.content main .apple-panel p:first-child {
+    margin-top: 0;
+}
+
+.content main .hero-panel p:last-child,
+.content main .overview-panel p:last-child,
+.content main .apple-panel p:last-child {
+    margin-bottom: 0;
+}
+
+.content main .hero-kicker {
+    margin-bottom: 0.55rem;
+    color: var(--apple-blue);
+    font-family: var(--reading-ui-font);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.content main .hero-intro {
+    font-size: clamp(1.06rem, 2vw, 1.28rem);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+}
+
+.content main .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0.85rem;
+    padding: 0;
+    list-style: none;
+}
+
+.content main .entry-grid li {
     margin: 0;
 }
 
-.content main .chapter-summary p + p,
-.content main .case-study p + p,
-.content main .exercise p + p {
-    margin-top: 0.65rem;
+.content main .entry-grid a {
+    display: block;
+    padding: 1rem 1.05rem;
+    background: var(--apple-surface);
+    border: 1px solid var(--apple-border);
+    border-radius: 18px;
+    box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    color: var(--apple-text);
+    text-decoration: none;
+    transition:
+        transform 160ms ease,
+        box-shadow 160ms ease,
+        border-color 160ms ease;
 }
 
-.content main .chapter-summary strong,
-.content main .case-study strong,
-.content main .exercise strong {
-    display: inline-block;
-    margin-bottom: 0.35rem;
-    font-family: var(--reading-ui-font);
+.content main .entry-grid strong,
+.content main .feature-card strong {
+    display: block;
+}
+
+.content main .entry-grid span,
+.content main .feature-card span {
+    display: block;
+}
+
+.content main .entry-grid a span {
+    margin-top: 0.45rem;
+    color: var(--apple-text-soft);
+    font-size: 0.95rem;
+    line-height: 1.45;
+}
+
+.content main .entry-grid a em {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--apple-blue);
+    font-style: normal;
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.content main .entry-grid a:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 113, 227, 0.18);
+    box-shadow:
+        0 12px 26px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.content main .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 1.3rem 0 2.3rem;
+}
+
+.content main .feature-card {
+    display: block;
+    padding: 1.25rem 1.25rem 1.35rem;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.28)),
+        var(--apple-surface-soft);
+    border: 1px solid var(--apple-border);
+    border-radius: 24px;
+    box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.76);
+    color: var(--apple-text);
+    text-decoration: none;
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+.content main .feature-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(0, 113, 227, 0.18);
+    box-shadow:
+        0 18px 34px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.content main .feature-label {
+    margin-bottom: 0.65rem;
+    color: var(--apple-blue);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.content main .feature-card strong {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.content main .feature-card span:last-child {
+    margin-top: 0.65rem;
+    color: var(--apple-text-soft);
+    line-height: 1.5;
 }
 
 .content main .giscus-container {
     margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--reading-border);
+    padding: 2rem 1.4rem 0;
+    border-top: 1px solid var(--apple-border);
 }
 
 .content main .giscus-container h2 {
-    margin-bottom: 0.5rem;
+    margin-top: 0;
+    margin-bottom: 0.4rem;
 }
 
 .content main .giscus-note {
     margin-top: 0;
     margin-bottom: 1rem;
-    color: var(--fg);
-    opacity: 0.8;
+    color: var(--apple-text-soft);
     font-size: 0.95rem;
 }
 
 .content main .giscus-status {
     margin: 0.5rem 0 0;
-    padding: 0.8rem 1rem;
-    border-radius: 10px;
-    background: var(--reading-accent-soft);
-    border: 1px solid var(--reading-border);
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background: var(--apple-blue-soft);
+    border: 1px solid rgba(0, 113, 227, 0.16);
     font-family: var(--reading-ui-font);
+    color: var(--apple-text);
+}
+
+html.coal .content main,
+html.navy .content main,
+html.ayu .content main {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 4rem),
+        linear-gradient(180deg, var(--apple-surface), var(--apple-surface));
+    box-shadow: var(--apple-shadow);
+}
+
+html.coal .content main::before,
+html.navy .content main::before,
+html.ayu .content main::before {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+html.coal .content main::after,
+html.navy .content main::after,
+html.ayu .content main::after {
+    background: radial-gradient(circle, rgba(41, 151, 255, 0.14), rgba(41, 151, 255, 0));
+}
+
+html.coal .content main h2#章节导览,
+html.coal .content main h2#延展与巩固,
+html.navy .content main h2#章节导览,
+html.navy .content main h2#延展与巩固,
+html.ayu .content main h2#章节导览,
+html.ayu .content main h2#延展与巩固 {
+    box-shadow: none;
+}
+
+html.coal .content main .hero-panel,
+html.coal .content main .overview-panel,
+html.coal .content main .apple-panel,
+html.navy .content main .hero-panel,
+html.navy .content main .overview-panel,
+html.navy .content main .apple-panel,
+html.ayu .content main .hero-panel,
+html.ayu .content main .overview-panel,
+html.ayu .content main .apple-panel {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        var(--apple-surface-soft);
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.coal .content main .entry-grid a,
+html.navy .content main .entry-grid a,
+html.ayu .content main .entry-grid a {
+    background: var(--apple-surface-soft);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+html.coal .content main .feature-card,
+html.navy .content main .feature-card,
+html.ayu .content main .feature-card {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
+        var(--apple-surface-soft);
+    box-shadow:
+        0 16px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.content main .table-wrapper {
+    margin: 1.4rem 0;
+}
+
+@media (max-width: 960px) {
+    .content main {
+        padding: 1.6rem 1.2rem 2.2rem;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .content {
+        padding-top: 0.75rem;
+    }
+
+    .content main {
+        padding: 1.2rem 0.95rem 1.8rem;
+        border-radius: 16px;
+        box-shadow: none;
+    }
+
+    .content main h1 {
+        font-size: 2rem;
+    }
 }
